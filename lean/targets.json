@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-104411-826D-PSWAllSplitPermanentalInequality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be a totally nonnegative real $n\\times n$ matrix with $n\\geq 2$, with rows and columns indexed by $[n]=\\{1,\\ldots,n\\}$. Let $E=[n]\\cap 2\\mathbb Z$ and $O=[n]\\setminus E$ be the even and odd index sets. For each integer $h$ with $1\\leq h\\leq n-1$, set $P_h=\\{1,\\ldots,h\\}$ and $Q_h=[n]\\setminus P_h=\\{h+1,\\ldots,n\\}$. Write $A_{S,S}$ for the principal submatrix on $S$ and $\\operatorname{per}$ for the permanent.\n\nShow that for every such matrix and every such split,\n$$\n\\operatorname{per}(A_{E,E})\\operatorname{per}(A_{O,O})\n\\leq \\operatorname{per}(A_{P_h,P_h})\\operatorname{per}(A_{Q_h,Q_h}).\n$$",
+          "title": "Pan–Skandera–Wang’s permanental inequality at every initial split",
+          "value": "The conjecture extends the principal-permanent inequality of Theorem 5.1 from unit interval order antiadjacency matrices to the full class of real totally nonnegative matrices, including singular ones, at every nontrivial initial split."
+        },
+        "zh": {
+          "statement": "设 $A$ 是 $n\\times n$ 的实全非负矩阵，其中 $n\\geq 2$，行列指标均取自 $[n]=\\{1,\\ldots,n\\}$。令 $E=[n]\\cap 2\\mathbb Z$ 和 $O=[n]\\setminus E$ 分别为偶数与奇数指标集。对每个满足 $1\\leq h\\leq n-1$ 的整数 $h$，令 $P_h=\\{1,\\ldots,h\\}$，$Q_h=[n]\\setminus P_h=\\{h+1,\\ldots,n\\}$。记 $A_{S,S}$ 为指标集 $S$ 上的主子矩阵，$\\operatorname{per}$ 为积和式。\n\n证明对每个这样的矩阵和每个这样的分割，均有\n$$\n\\operatorname{per}(A_{E,E})\\operatorname{per}(A_{O,O})\n\\leq \\operatorname{per}(A_{P_h,P_h})\\operatorname{per}(A_{Q_h,Q_h}).\n$$",
+          "title": "Pan–Skandera–Wang 猜想：所有初始分割的积和式不等式",
+          "value": "该猜想把定理 5.1 的主子矩阵积和式不等式从单位区间序的反邻接矩阵推广到所有实全非负矩阵，包括奇异矩阵，并覆盖每个非平凡初始分割。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sihong Pan",
+          "Mark Skandera",
+          "Jiayuan Wang"
+        ],
+        "locator": "arXiv:2606.13162v1, p. 139 (abstract, inequality (*) and final sentence) and p. 140 (§1, paragraph after (1.2)). Theorem 5.1 is on p. 143.",
+        "path": "README.md",
+        "prior_credit": "Pan, Skandera, and Wang posed the all-split conjecture. Their Theorem 5.1 gives the inequality for antiadjacency matrices of unit interval orders, and §7 relates the balanced split for general totally nonnegative matrices to a Bruhat-order comparison. TrureTuring formalized a proof of the entire all-split conjecture as PSW.result.",
+        "revision": "4b48700f35a6c860f0cdae1b97c2ec33fd9914ea",
+        "sha256": "daf7d7dd3382ad7f6b9599575a56ced5dbf8d4a07e47db4b2122d47464e6ce0d"
+      },
+      "state": "preparing",
+      "target_digest": "9a90d2afd121625939d376304b699ac3560f3caffa3cc327f1d8d3a5ee71d4be"
+    }
+  }
 }
