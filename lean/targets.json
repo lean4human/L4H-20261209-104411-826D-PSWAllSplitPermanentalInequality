@@ -24,6 +24,30 @@
           "value": "该猜想把定理 5.1 的主子矩阵积和式不等式从单位区间序的反邻接矩阵推广到所有实全非负矩阵，包括奇异矩阵，并覆盖每个非平凡初始分割。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 2 the unique cut gives equality. The two endpoint cuts are included at every n ≥ 2, and the abstract’s range leaves out trivial cuts with an empty block.",
+        "correspondence": {
+          "conclusion": "The product of the even and odd principal permanents is at most the product of the two initial-split principal permanents.",
+          "correspondence": "The order is expressed using natural n, the paper’s label i is represented by Fin index i − 1, all minors use order embeddings, and the unsigned Mathlib permanent uses the membership subtype of each chosen principal set.",
+          "definitions": "Section 1 defines minors and the permanent by the displayed determinant inequalities and the unsigned permutation sum. The abstract supplies one-based parity and consecutive interval sets.",
+          "hypotheses": "The matrix is real and square with all increasing square minors nonnegative. Its order is at least two and the cut runs from one through n − 1.",
+          "reviewer": "site-review-Si7zAaraa0kp60E1LmexL3OethJk8sLg84fWxurtP80",
+          "scope": "The source version poses the full initial-split claim in the abstract and §1. Theorem 5.1 is for a particular matrix class, and Conjecture 7.8 compares permutations for the balanced split route.",
+          "source_statement": "In arXiv:2606.13162v1 the abstract on p. 139, inequality (*) and its final sentence, and §1 on p. 140 after (1.2) conjecture the parity-product lower bound at every nontrivial initial cut for all TNN matrices."
+        },
+        "dependencies": "The correspondence uses the abstract and §1 of arXiv:2606.13162v1. The target uses Mathlib for submatrices, determinants and permanents. The submission links the separate TrureTuring proof.",
+        "domains": "Orders and cuts are natural numbers restricted to n ≥ 2 and 1 ≤ h ≤ n − 1. The entries are real and the two axes both use Fin n.",
+        "evidence": {
+          "audit_sha256": "7b2850c05ce259b08020180d319a49b295f9e5f1cc0276e48a83275ed8cfd1a0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "561167fb0e4dcdde6f2f7904d1a9bb50bef6ccbd2136e557d1a2077b21f8f983"
+        },
+        "nonvacuity": "There is an admissible cut for each n ≥ 2 and the identity and zero matrices satisfy the minor inequalities in every order.",
+        "preparer": "site-publication-4b48700f35a6c860f0cdae1b97c2ec33fd9914ea",
+        "reviewer": "site-review-Si7zAaraa0kp60E1LmexL3OethJk8sLg84fWxurtP80",
+        "source_sha256": "daf7d7dd3382ad7f6b9599575a56ced5dbf8d4a07e47db4b2122d47464e6ce0d",
+        "target_digest": "9a90d2afd121625939d376304b699ac3560f3caffa3cc327f1d8d3a5ee71d4be"
+      },
       "source": {
         "authors": [
           "Sihong Pan",
@@ -36,7 +60,7 @@
         "revision": "4b48700f35a6c860f0cdae1b97c2ec33fd9914ea",
         "sha256": "daf7d7dd3382ad7f6b9599575a56ced5dbf8d4a07e47db4b2122d47464e6ce0d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9a90d2afd121625939d376304b699ac3560f3caffa3cc327f1d8d3a5ee71d4be"
     }
   }
