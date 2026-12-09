@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Orders zero and one have no h with 1 ≤ h ≤ n − 1. The case n = 2 has the unique admissible cut h = 1.",
+      "clause": "real-matrix-domain",
+      "conclusion": "For each admissible real matrix, the principal-permanent product bound is asserted at every admissible cut.",
+      "definitions": "Fin n enumerates the zero-based labels, with the order-preserving relabeling i ↦ i.val + 1 into the paper’s [n].",
+      "dependencies": "Introduction p. 139 specifies the real square matrix and index domain. Mathlib provides real matrices on Fin n.",
+      "hypotheses": "The order restriction follows from the existence of a nontrivial initial cut, and the next implication requires total nonnegativity.",
+      "nonvacuity": "For every n ≥ 2 the identity matrix has all increasing square minors equal to zero or one and has an admissible cut at h = 1.",
+      "quantifiers": "Every natural order at least two and every real square matrix of that order are quantified universally.",
+      "scope_and_credit": "The authors conjecture the bound over all TNN matrices in the abstract, extending the unit interval order class of their Theorem 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty minor has determinant one. For k > n the embeddings cannot exist, and k = n tests the full determinant.",
+      "clause": "total-nonnegativity",
+      "conclusion": "Every real matrix satisfying these inequalities meets the matrix hypothesis in the initial-split target.",
+      "definitions": "Every k-element subset has exactly one increasing enumeration by Fin k. The resulting square submatrix has determinant equal to the corresponding minor.",
+      "dependencies": "Mathlib supplies ordered embeddings, Matrix.submatrix and Matrix.det. Increasing enumeration fixes the signs of the minors.",
+      "hypotheses": "The paper’s defining inequality on p. 139 is det(A_{I,J}) ≥ 0. The preceding word “negative” is a typographical inconsistency.",
+      "nonvacuity": "At each positive order the zero matrix satisfies this condition, showing that singular TNN matrices are in the domain.",
+      "quantifiers": "The variable k ranges over minor sizes and rows and cols vary independently over strictly increasing embeddings of that size.",
+      "scope_and_credit": "The authors use the standard total nonnegativity inequalities in §1. The target includes arbitrary row and column sets of equal size and permits zero minors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With n odd the odd set contains one more label than the even set. The final label remains in the parity class selected by its residue.",
+      "clause": "parity-partition",
+      "conclusion": "The two principal permanents obtained from E and its complement form the left operand of the Lean bound.",
+      "definitions": "The residue test uses the one-based label i.val + 1. Its filtered set is E and univ minus that set is O.",
+      "dependencies": "The abstract displays the intersection with the even integers and its complement. Finset.univ, filter and set difference implement them.",
+      "hypotheses": "Under the order bound n ≥ 2 the paper’s labels 1 and 2 guarantee that there is an element of each parity.",
+      "nonvacuity": "For n = 2 the Lean even set is {1} and its complement is {0}, corresponding respectively to the printed labels 2 and 1.",
+      "quantifiers": "At each n the parity condition is applied to all indices in Fin n, independently of the chosen split h.",
+      "scope_and_credit": "The parity sets are exactly the two fixed sets in Pan, Skandera and Wang’s inequality (*) and equation (1.2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At h = 1 the first block is a singleton, and at h = n − 1 the last block is a singleton. Both are included.",
+      "clause": "initial-split",
+      "conclusion": "Each h determines two principal submatrices on complementary initial and terminal intervals whose permanent product bounds the parity product.",
+      "definitions": "The zero-based test i.val < h selects exactly the printed labels 1 through h. Finset difference from univ gives labels h + 1 through n.",
+      "dependencies": "The abstract of the paper gives the explicit cut range, and the paragraph after (1.2) selects I = [h].",
+      "hypotheses": "The bounds on h implement the nontrivial cuts in the abstract. At n ≥ 2 the natural subtraction n − 1 is the ordinary positive integer bound.",
+      "nonvacuity": "For every n ≥ 2 the endpoints 1 and n − 1 are allowed, and for n = 2 they coincide.",
+      "quantifiers": "After fixing n and a TNN matrix the proposition quantifies over each natural h with 1 ≤ h and h ≤ n − 1.",
+      "scope_and_credit": "The same paragraph records failure for unrestricted subsets. The frozen target selects the authors’ conjecture for initial intervals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton permanent is the corresponding diagonal entry. The empty subtype convention gives permanent one, with all four blocks nonempty at the requested cuts.",
+      "clause": "principal-permanent",
+      "conclusion": "Each of the four factors is the permanent of the principal submatrix on precisely the set named in the paper.",
+      "definitions": "Both arguments of submatrix are the inclusion of the same membership subtype into Fin n. Matrix.permanent sums the unsigned permutation products on that subtype.",
+      "dependencies": "The permanent formula on p. 139 is implemented by Mathlib Matrix.permanent. Simultaneous row and column relabeling transports permutations by conjugation and preserves the sum.",
+      "hypotheses": "The restriction is a square matrix because the two index inclusions have the same domain. The permanent itself is defined for every such real matrix.",
+      "nonvacuity": "For the identity matrix each factor equals one because the identity permutation is the only permutation contributing a nonzero product.",
+      "quantifiers": "The helper takes any finite index subset s, and the claim calls it on the two parity sets and the two interval sets.",
+      "scope_and_credit": "The principal-submatrix notation and the unsigned permanent formula are specified in the abstract and §1 of the attributed paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 and h = 1 the same two singleton permanents occur in swapped order, so the conclusion is equality.",
+      "clause": "product-inequality",
+      "conclusion": "The parity product is at most the interval product. The paper displays the same order by putting the interval product first and using ≥.",
+      "definitions": "Each side multiplies the two permanents for one complementary pair. The left pair is even and odd, and the right pair is prefix and suffix.",
+      "dependencies": "The assertion is inequality (*) in the abstract and equation (1.2) with I = [h] in §1. Only Mathlib is imported by the target.",
+      "hypotheses": "Total nonnegativity and the stated order and cut bounds are the hypotheses. Singular matrices and equality are both allowed.",
+      "nonvacuity": "The all-ones matrix is TNN, with all minors of size greater than one equal to zero. Its submatrix permanents are the factorials of the subset sizes.",
+      "quantifiers": "The displayed inequality is under every n ≥ 2, every TNN real A of order n, and every integer h from 1 to n − 1.",
+      "scope_and_credit": "The complete all-split assertion is conjectural in the source version. Theorem 5.1 covers unit interval order antiadjacency matrices, and TrureTuring separately records the complete proof as PSW.result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "561167fb0e4dcdde6f2f7904d1a9bb50bef6ccbd2136e557d1a2077b21f8f983",
+  "repository": "lean4human/L4H-20261209-104411-826D-PSWAllSplitPermanentalInequality",
+  "reviewer_operation": "site-review-Si7zAaraa0kp60E1LmexL3OethJk8sLg84fWxurtP80",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The abstract quantifies over all TNN matrices and h from 1 through n − 1 in (*). The paragraph after (1.2) in §1 identifies the right-hand split as I = [h] and its complement. The complete frozen proposition includes the real matrix domain and the full minor condition, which follows the displayed det(A_{I,J}) ≥ 0 and resolves the introductory word “negative”. It retains the two literal parity classes and interval blocks, the unsigned permanent, and the direction of the bound. The scope is the all-split conjecture of Pan, Skandera and Wang. Their Theorem 5.1 gives the unit interval order case and their separate Conjecture 7.8 concerns Bruhat comparison. TrureTuring records the proof of the complete all-split assertion.",
+  "source_digest": "daf7d7dd3382ad7f6b9599575a56ced5dbf8d4a07e47db4b2122d47464e6ce0d",
+  "target_id": "proposition"
+}
